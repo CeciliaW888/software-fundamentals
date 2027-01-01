@@ -1,4 +1,4 @@
-const CACHE_NAME = 'software-fundamentals-v4';
+const CACHE_NAME = 'software-fundamentals-v5';
 const OFFLINE_URL = './offline.html';
 
 const PRECACHE_ASSETS = [
