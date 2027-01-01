@@ -2,12 +2,12 @@
   <div class="module-inner">
     <h2>Design it twice</h2>
     <div class="callout-accent"><span class="callout-icon">📍</span><div class="callout-content"><strong>Where we are in the story:</strong> Week 1 · You can read the script now. Before it grows, you learn to tame its complexity.</div></div>
-    <h3>🎯 Learning Objectives</h3>
+    <h3>Learning Objectives</h3>
     <p>By the end of today, you will be able to:</p>
     <ol><li>Sketch two different interfaces for the same job before writing either.</li><li>Compare them with explicit criteria instead of taste.</li><li>Choose the Company Enricher's public operation and explain the choice.</li><li>Run the whole service end to end as a tracer bullet.</li></ol>
     <p><strong>Plain idea:</strong> your first design is rarely your best; a second one gives you something to compare.</p>
     <p><strong>Difficulty:</strong> 🟡 Intermediate<br><strong>Estimated Time:</strong> 35 minutes (15 reading + 20 hands-on)<br><strong>Module:</strong> 2 · Control complexity (lesson 0007)</p>
-    <h3>📚 Core Concepts</h3>
+    <h3>Core Concepts</h3>
     <h4>Observe: two ways to ask for a category</h4>
     <p>The service needs one public operation that the rest of a system will call. Here are two candidates, both able to use the deep modules from Days 5 and 6.</p>
     <p><strong>Design A:</strong> <code>enrich(company_name)</code> returns a <code>CategorySuggestion</code> when confident, <code>None</code> when not, and raises <code>WebsiteUnavailable</code> when there is no website. This is the Module 1 shape.</p>
@@ -23,9 +23,9 @@
     <p>The Module 2 project has a tracer bullet: <code>python -m enricher</code> runs every sample company through the real website module, classifier, and store, and prints one line each. It is small, but it is real code you keep and grow.</p>
     <p>Three tips in the publisher's <a href="https://pragprog.com/tips/" target="_blank" rel="noopener">official list of the book's tips</a> sum up today's methods: Tip 20 (p. 51), "Use Tracer Bullets to Find the Target", Tip 21 (p. 57), "Prototype to Learn", and Tip 68 (p. 218), "Build End-To-End, Not Top-Down or Bottom Up".</p>
     <div class="callout-accent"><span class="callout-icon">💡</span><div class="callout-content"><strong>Key Insight:</strong> Write the caller's code for each design before choosing; the better interface is the one that makes calling code simpler.</div></div>
-    <h3>🔑 Key Terminology</h3>
+    <h3>Key Terminology</h3>
     <dl class="term-grid"><div class="term-card"><dt><strong>Design it twice</strong></dt><dd>Considering two or more substantially different designs before choosing one.<br><em>Paraphrased from John Ousterhout, <em>A Philosophy of Software Design</em>, 2nd ed., Chapter 11</em></dd></div><div class="term-card"><dt><strong>Tracer bullet</strong></dt><dd>A thin, working path through every layer of a system, kept and filled in over time.<br><em>Paraphrased from Thomas and Hunt, <em>The Pragmatic Programmer</em>, 20th Anniversary Edition, Topic 12, "Tracer Bullets"</em></dd></div><div class="term-card"><dt><strong>Prototype</strong></dt><dd>A throwaway experiment built to answer one specific question.<br><em>Paraphrased from Thomas and Hunt, <em>The Pragmatic Programmer</em>, 20th Anniversary Edition, Topic 13, "Prototypes and Post-it Notes"</em></dd></div><div class="term-card"><dt><strong>Result object</strong></dt><dd>A value that always comes back from an operation and describes what happened.<br><em>Course-authored plain definition</em></dd></div><div class="term-card"><dt><strong>Status</strong></dt><dd>A field on a result that says which outcome happened, such as accepted or needs review.<br><em>Course-authored plain definition</em></dd></div></dl>
-    <h3>💻 Code Examples</h3>
+    <h3>Code Examples</h3>
     <h4>Example 1: Design B, the chosen result type</h4>
     <div class="code-block" data-lang="python"><div class="code-header"><span class="filename">stage 02 · enricher/enricher.py</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code>@dataclass(frozen=True)
 class EnrichmentResult:
@@ -58,7 +58,7 @@ class EnrichmentResult:
         self._store.save(result)
     return result</code></pre></div>
     <p><strong>What's happening:</strong> one missing website still raises an exception here. That is a deliberate loose end: Day 8 decides what that failure should mean.</p>
-    <h3>✏️ Hands-On Exercises</h3>
+    <h3>Hands-On Exercises</h3>
     <h4>Exercise 1 · Check (⏱️ ~3 min)</h4>
     <div class="quiz-card"><p class="quiz-question"><strong>Q1:</strong> Why does a reviewer screen favour Design B?</p><div class="quiz-options"><button class="quiz-option" data-correct="true" data-explanation-correct="Correct. With Design A a weak case returns None and the evidence is lost. Design B keeps it on every result.">Weak results still carry the suggestion and its evidence.</button><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is A. With Design A a weak case returns None and the evidence is lost. Design B keeps it on every result.">It runs faster.</button><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is A. With Design A a weak case returns None and the evidence is lost. Design B keeps it on every result.">It never needs a website.</button><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is A. With Design A a weak case returns None and the evidence is lost. Design B keeps it on every result.">It has fewer classes.</button></div></div>
     <div class="quiz-card"><p class="quiz-question"><strong>Q2:</strong> What is the main difference between a tracer bullet and a prototype?</p><div class="quiz-options"><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is B. Tracer-bullet code is the real skeleton of the system. A prototype answers one question and is discarded.">A prototype runs end to end; a tracer bullet does not.</button><button class="quiz-option" data-correct="true" data-explanation-correct="Correct. Tracer-bullet code is the real skeleton of the system. A prototype answers one question and is discarded.">A tracer bullet is kept and grown; a prototype is thrown away.</button><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is B. Tracer-bullet code is the real skeleton of the system. A prototype answers one question and is discarded.">Only prototypes have tests.</button><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is B. Tracer-bullet code is the real skeleton of the system. A prototype answers one question and is discarded.">There is no difference.</button></div></div>
@@ -70,7 +70,7 @@ class EnrichmentResult:
     <details class="exercise-hints"><summary>Hint</summary><p>With Design A you will find you need to call <code>read_about_page</code> again for every <code>None</code>, because the evidence was thrown away.</p></details>
     <h4>Exercise 3 · Transfer: two designs for one decision (⏱️ ~10 min)</h4>
     <p>Pick a function you are about to write. Sketch two signatures that differ in what they return, not just in names. Write the three-line caller for each and pick one.</p>
-    <h3>🔁 Module 2 · Before / After</h3>
+    <h3>Module 2 · Before / After</h3>
     <p><strong>Before:</strong> after Module 1 the code was readable but tangled: category knowledge in several places, a three-step website chain that every caller had to follow, and a main function whose <code>None</code> threw away the evidence.</p>
     <div class="code-block" data-lang="python"><div class="code-header"><span class="filename">stage 01 · enricher.py</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code>website = find_official_website(
     company_name
@@ -89,12 +89,12 @@ suggestion = classifier.suggest(
 for company_name in SAMPLE_WEB:
     result = enricher.enrich(company_name)
     print(f"{company_name:22} {result.status:13} {result.suggestion.category} ({result.suggestion.confidence:.2f})")</code></pre></div>
-    <h3>📖 Curated Resources</h3>
+    <h3>Curated Resources</h3>
     <ol><li><strong>Main design reading:</strong> John Ousterhout, <em>A Philosophy of Software Design</em>, 2nd ed., Chapter 11, "Design it Twice".<br>🔗 <a href="https://web.stanford.edu/~ouster/cgi-bin/book.php" target="_blank" rel="noopener">Official book page</a><br>Why: how and why to compare alternatives.</li><li><strong>Practice reading:</strong> David Thomas and Andrew Hunt, <em>The Pragmatic Programmer</em>, 20th Anniversary Edition, Topics 12, "Tracer Bullets" and 13, "Prototypes and Post-it Notes".<br>🔗 <a href="https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" target="_blank" rel="noopener">Publisher page</a><br>Why: two cheap ways to test a design.</li><li><strong><a href="https://docs.python.org/3/library/__main__.html" target="_blank" rel="noopener">Python documentation: <code>__main__</code></a></strong><br>Why: how <code>python -m enricher</code> finds and runs the tracer bullet.</li></ol>
-    <h3>🤔 Reflection Questions</h3>
+    <h3>Reflection Questions</h3>
     <ol><li><strong>Comprehension:</strong> Which criterion in the comparison table mattered most to you, and why?</li><li><strong>Application:</strong> Design C returns a list of results for a list of names. When would that beat Design B?</li><li><strong>Connection:</strong> How did Days 5 and 6 make Design B cheap to build?</li><li><strong>Personal:</strong> Think of an interface you use that you wish had been designed twice. What would the second design have been?</li></ol>
     <p>Stop and ask whenever a word feels harder than the idea.</p>
-    <h3>➡️ Next Steps</h3>
+    <h3>Next Steps</h3>
     <p><strong>Tomorrow:</strong> <a href="https://github.com/CeciliaW888/software-fundamentals/blob/main/week-02/day-08-what-each-failure-means.md" target="_blank" rel="noopener">Day 8: Decide what each failure means</a>. Module 3 begins: you learn to change the service without breaking what works.</p>
     <p><strong>Before moving on, make sure you can:</strong></p>
     <div class="checklist"><label><input type="checkbox"> Compare two interfaces with written criteria.</label><label><input type="checkbox"> Explain why Design B returns a result even when confidence is low.</label><label><input type="checkbox"> Run the tracer bullet and read its output.</label></div>

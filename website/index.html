@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-course="software" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Software Fundamentals</title>
   <meta name="description" content="From AI-written script to software you trust: a beginner-first, practice-led course in which every lesson improves one Python service, the Company Enricher.">
-  <meta name="theme-color" content="#c4825a">
+  <meta name="theme-color" content="#b5452e">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -21,7 +21,7 @@
   <!-- Chinese: add &family=Noto+Serif+SC:wght@400;600;700 to the URL above -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
 
   <!-- Framework CSS (for interactive module elements) -->
   <link rel="stylesheet" href="styles.css">
@@ -203,35 +203,40 @@
   </style>
 
   <script src="main.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="course-theme.css">
+  <script src="course-theme.js" defer></script>
 </head>
 <body>
 
 <!-- ── Tab Nav ── -->
 <nav class="tab-nav" aria-label="Course sections">
   <div class="tab-nav-inner">
-    <button class="tab-btn active" data-tab="modules"     id="tab-modules">📖 Learning Content</button>
-    <button class="tab-btn"        data-tab="diagrams"    id="tab-diagrams">🗺 Diagrams</button>
-    <button class="tab-btn"        data-tab="flashcards"  id="tab-flashcards">🃏 Flashcards</button>
-    <button class="tab-btn"        data-tab="quiz"        id="tab-quiz">✅ Quiz</button>
-    <button class="tab-btn"        data-tab="resources"   id="tab-resources">🔗 Resources</button>
+    <button class="tab-btn active" data-tab="modules"     id="tab-modules">Learning Content</button>
+    <button class="tab-btn"        data-tab="diagrams"    id="tab-diagrams">Diagrams</button>
+    <button class="tab-btn"        data-tab="flashcards"  id="tab-flashcards">Flashcards</button>
+    <button class="tab-btn"        data-tab="quiz"        id="tab-quiz">Quiz</button>
+    <button class="tab-btn"        data-tab="resources"   id="tab-resources">Resources</button>
   </div>
 </nav>
 
 <!-- ── Hero ── -->
-<div class="hero">
-  <div class="hero-emoji">🧱</div>
+<div class="hero"><div class="hero-in"><div>
+  <a class="to-library" href="https://ceciliaw888.github.io/library/">Ceci’s library</a>
   <h1>Software Fundamentals</h1>
   <p class="hero-promise">From AI-written script to software you trust</p>
   <p class="hero-arc">An AI assistant wrote a working script that finds a company’s website and suggests its business category. Over six modules you <strong>inherit it</strong>, <strong>tame its complexity</strong>, <strong>change it safely</strong>, <strong>model the business</strong>, <strong>design data that evolves</strong>, and <strong>operate it</strong>, until it is software you would trust in production.</p>
   <p class="hero-subtitle">24 lessons in 4 weeks · about 30-45 minutes each · one Python service throughout</p>
   <div class="hero-tags">
-    <span class="hero-tag">🌱 No background needed</span>
-    <span class="hero-tag">🐍 Python</span>
-    <span class="hero-tag">📚 Source-labelled</span>
-    <span class="hero-tag">🏷️ Company → category</span>
+    <span class="hero-tag">No background needed</span>
+    <span class="hero-tag">Python</span>
+    <span class="hero-tag">Source-labelled</span>
+    <span class="hero-tag">Company → category</span>
   </div>
-  <button class="install-btn-hero" id="install-btn-hero">📲 Install App</button>
+  <button class="install-btn-hero" id="install-btn-hero">Install App</button>
 </div>
+<svg class="hero-art" viewBox="0 205 300 195" aria-hidden="true"><rect x="-38" y="212" width="72" height="26" rx="2" fill="#fff" opacity="0.14"/><rect x="40" y="212" width="72" height="26" rx="2" fill="#fff" opacity="0.14"/><rect x="118" y="212" width="72" height="26" rx="2" fill="#fff" opacity="0.14"/><rect x="196" y="212" width="72" height="26" rx="2" fill="#fff" opacity="0.14"/><rect x="274" y="212" width="72" height="26" rx="2" fill="#fff" opacity="0.14"/><rect x="0" y="244" width="72" height="26" rx="2" fill="#fff" opacity="0.18000000000000002"/><rect x="78" y="244" width="72" height="26" rx="2" fill="#fff" opacity="0.18000000000000002"/><rect x="156" y="244" width="72" height="26" rx="2" fill="#fff" opacity="0.18000000000000002"/><rect x="234" y="244" width="72" height="26" rx="2" fill="#fff" opacity="0.18000000000000002"/><rect x="312" y="244" width="72" height="26" rx="2" fill="#fff" opacity="0.18000000000000002"/><rect x="-38" y="276" width="72" height="26" rx="2" fill="#fff" opacity="0.22000000000000003"/><rect x="40" y="276" width="72" height="26" rx="2" fill="#fff" opacity="0.22000000000000003"/><rect x="196" y="276" width="72" height="26" rx="2" fill="#fff" opacity="0.22000000000000003"/><rect x="274" y="276" width="72" height="26" rx="2" fill="#fff" opacity="0.22000000000000003"/><rect x="0" y="308" width="72" height="26" rx="2" fill="#fff" opacity="0.26"/><rect x="78" y="308" width="72" height="26" rx="2" fill="#fff" opacity="0.26"/><rect x="156" y="308" width="72" height="26" rx="2" fill="#fff" opacity="0.26"/><rect x="234" y="308" width="72" height="26" rx="2" fill="#fff" opacity="0.26"/><rect x="312" y="308" width="72" height="26" rx="2" fill="#fff" opacity="0.26"/><rect x="-38" y="340" width="72" height="26" rx="2" fill="#fff" opacity="0.30000000000000004"/><rect x="40" y="340" width="72" height="26" rx="2" fill="#fff" opacity="0.30000000000000004"/><rect x="118" y="340" width="72" height="26" rx="2" fill="#fff" opacity="0.30000000000000004"/><rect x="196" y="340" width="72" height="26" rx="2" fill="#fff" opacity="0.30000000000000004"/><rect x="274" y="340" width="72" height="26" rx="2" fill="#fff" opacity="0.30000000000000004"/><rect x="0" y="372" width="72" height="26" rx="2" fill="#fff" opacity="0.34"/><rect x="78" y="372" width="72" height="26" rx="2" fill="#fff" opacity="0.34"/><rect x="156" y="372" width="72" height="26" rx="2" fill="#fff" opacity="0.34"/><rect x="234" y="372" width="72" height="26" rx="2" fill="#fff" opacity="0.34"/><rect x="312" y="372" width="72" height="26" rx="2" fill="#fff" opacity="0.34"/><rect x="158" y="246" width="72" height="26" rx="2" fill="#ffd9a0" transform="rotate(-9 194 259)"/></svg>
+</div></div>
 
 <!-- ── Progress Card - donut ring + streak grid ── -->
 <div class="progress-card">
@@ -310,7 +315,7 @@ const DAY_COUNT     = 24;       /* integer, e.g. 21 */
 const MODULE_FILES  = ["modules/01-names-that-explain-the-job.html", "modules/02-what-a-function-promises.html", "modules/03-follow-the-data.html", "modules/04-complexity-symptoms.html", "modules/05-deep-modules.html", "modules/06-split-by-information.html", "modules/07-design-it-twice.html", "modules/08-what-each-failure-means.html", "modules/09-tests-are-evidence.html", "modules/10-volatile-dependencies.html", "modules/11-refactor-under-evidence.html", "modules/12-language-from-examples.html", "modules/13-entities-values-services.html", "modules/14-context-boundaries.html", "modules/15-distil-the-core.html", "modules/16-measurable-requirements.html", "modules/17-data-model-from-access.html", "modules/18-storage-trade-offs.html", "modules/19-evolve-schemas.html", "modules/20-invariants-under-concurrency.html", "modules/21-observe-promises.html", "modules/22-deploy-reversibly.html", "modules/23-measure-before-optimizing.html", "modules/24-design-for-failure.html"];    /* array of file paths, e.g. ['modules/01-intro.html', ...] */
 const MODULE_TITLES = ["Use names that explain the job", "Know what a function promises", "Follow the data and outside changes", "Recognise complexity by its symptoms", "Build deep modules", "Split by information, not length", "Design it twice", "Decide what each failure means", "Tests are executable evidence", "Put volatile dependencies at boundaries", "Refactor under evidence", "Build language from examples", "Choose entities, values, and services deliberately", "Protect context boundaries", "Distil the core", "Turn qualities into measurable requirements", "Choose a data model from access patterns", "Understand storage trade-offs", "Evolve schemas without coordinated deployment", "Protect invariants under concurrency", "Observe promises and failures", "Deploy reversibly", "Measure before optimizing", "Design for expected failure"];   /* array of day title strings, e.g. ['What is an AI Agent?', ...] */
 const MODULE_TYPES  = ["foundations", "foundations", "foundations", "concepts", "concepts", "concepts", "concepts", "concepts", "concepts", "concepts", "concepts", "advanced", "advanced", "advanced", "advanced", "advanced", "advanced", "advanced", "advanced", "advanced", "project", "project", "project", "project"];    /* array of type strings per day: 'foundations'|'concepts'|'advanced'|'project'|'review' */
-const WEEK_NAMES    = ["🧭 Week 1: Read code and control complexity", "🛡️ Week 2: Change safely and model the domain", "🗄️ Week 3: Design data that can evolve", "🚀 Week 4: Operate what you build"];      /* array of week headings, e.g. ['🧠 Week 1: Foundations', ...] */
+const WEEK_NAMES    = ["Week 1: Read code and control complexity", "Week 2: Change safely and model the domain", "Week 3: Design data that can evolve", "Week 4: Operate what you build"];      /* array of week headings, e.g. ['Week 1: Foundations', ...] */
 const WEEK_RANGES   = [[0, 6], [7, 14], [15, 19], [20, 23]];     /* array of [startIdx, endIdx] pairs (0-based), e.g. [[0,6],[7,13],[14,20]] */
 const DIAGRAM_FILES = ["diagrams/company-enricher.svg"];   /* array of SVG paths, e.g. ['diagrams/overview.svg'] or [] */
 const STORAGE_KEY   = 'course-software-fundamentals-progress'; /* unique string, e.g. 'course-ai-agents-progress' */

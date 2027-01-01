@@ -1,4 +1,4 @@
-const CACHE_NAME = 'software-fundamentals-v2';
+const CACHE_NAME = 'software-fundamentals-v3';
 const OFFLINE_URL = './offline.html';
 
 const PRECACHE_ASSETS = [
@@ -6,7 +6,7 @@ const PRECACHE_ASSETS = [
   './index.html',
   './offline.html',
   './manifest.json',
-  './styles.css',
+  './styles.css', './course-theme.css', './course-theme.js',
   './main.js',
   './icons/icon-192.png',
   './icons/icon-512.png',

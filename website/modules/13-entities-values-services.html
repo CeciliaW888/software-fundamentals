@@ -2,12 +2,12 @@
   <div class="module-inner">
     <h2>Choose entities, values, and services deliberately</h2>
     <div class="callout-accent"><span class="callout-icon">📍</span><div class="callout-content"><strong>Where we are in the story:</strong> Week 2 · The code is safe to change. Now you make it speak the business's language.</div></div>
-    <h3>🎯 Learning Objectives</h3>
+    <h3>Learning Objectives</h3>
     <p>By the end of today, you will be able to:</p>
     <ol><li>Decide whether a concept is defined by its identity or by its values.</li><li>Make a value object that refuses impossible values.</li><li>Give an entity an identity that survives a change of name.</li><li>Put a rule that belongs to no single object in a domain service.</li></ol>
     <p><strong>Plain idea:</strong> some things are "the same one" over time, some things are just their values, and some rules belong to neither.</p>
     <p><strong>Difficulty:</strong> 🔴 Advanced<br><strong>Estimated Time:</strong> 40 minutes (15 reading + 25 hands-on)<br><strong>Module:</strong> 4 · Model the domain (lesson 0013)</p>
-    <h3>📚 Core Concepts</h3>
+    <h3>Core Concepts</h3>
     <h4>Observe: three questions about three concepts</h4>
     <p>Take three concepts from the Day 12 language and ask the same questions of each.</p>
     <p><strong>A confidence of 0.6.</strong> Is one 0.6 different from another 0.6? No; they are interchangeable. Can a confidence change? It shouldn't; a new estimate is a new value. Can it be 1.7? Never.</p>
@@ -23,9 +23,9 @@
     <p>Chapter 4, "Isolating the Domain", explains why these objects live in their own layer, away from storage and user interface code. Chapter 6, "The Life Cycle of a Domain Object", discusses keeping such objects consistent; Day 20 uses its idea of an aggregate.</p>
     <p>Evans's free <a href="https://www.domainlanguage.com/ddd/reference/" target="_blank" rel="noopener"><em>DDD Reference</em></a> gives the same three shapes in brief, and adds a warning that fits the two companies called Northgate Builders: mistaken identity between entities can corrupt data.</p>
     <div class="callout-accent"><span class="callout-icon">💡</span><div class="callout-content"><strong>Key Insight:</strong> Ask "is this the same one, or just the same value?" before choosing a shape. The answer decides equality, mutability, and where rules live.</div></div>
-    <h3>🔑 Key Terminology</h3>
+    <h3>Key Terminology</h3>
     <dl class="term-grid"><div class="term-card"><dt><strong>Entity</strong></dt><dd>An object defined by its identity and continuity over time, not by its attributes.<br><em>Paraphrased from Eric Evans, <em>Domain-Driven Design</em>, Chapter 5</em></dd></div><div class="term-card"><dt><strong>Value object</strong></dt><dd>An object that describes something, has no identity of its own, and is usually immutable.<br><em>Paraphrased from Eric Evans, <em>Domain-Driven Design</em>, Chapter 5</em></dd></div><div class="term-card"><dt><strong>Domain service</strong></dt><dd>An operation in the model that does not belong naturally to any entity or value object.<br><em>Paraphrased from Eric Evans, <em>Domain-Driven Design</em>, Chapter 5</em></dd></div><div class="term-card"><dt><strong>Immutable</strong></dt><dd>Unable to change after it is created.<br><em>Standard software vocabulary; Python's <a href="https://docs.python.org/3/library/dataclasses.html#frozen-instances" target="_blank" rel="noopener">frozen dataclasses</a> provide it</em></dd></div><div class="term-card"><dt><strong>Identity</strong></dt><dd>What makes an entity the same one over time; here, <code>company_id</code>.<br><em>Course-authored plain definition</em></dd></div><div class="term-card"><dt><strong>Invariant</strong></dt><dd>A rule that must always be true, such as "confidence is between 0 and 1".<br><em>Standard software vocabulary; this plain definition is course-authored</em></dd></div></dl>
-    <h3>💻 Code Examples</h3>
+    <h3>Code Examples</h3>
     <h4>Example 1: A value object that guards its own rule</h4>
     <div class="code-block" data-lang="python"><div class="code-header"><span class="filename">stage 04 · enricher/core/model.py</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code>@dataclass(frozen=True)
 class Confidence:
@@ -66,7 +66,7 @@ class Company:
     after = Company(company_id="tradeline:TL-0042", name="Saltwater Kitchen &amp; Bar")
     assert before == after
     assert Company("a", "Same Name") != Company("b", "Same Name")</code></pre></div>
-    <h3>✏️ Hands-On Exercises</h3>
+    <h3>Hands-On Exercises</h3>
     <h4>Exercise 1 · Check (⏱️ ~3 min)</h4>
     <div class="quiz-card"><p class="quiz-question"><strong>Q1:</strong> Which concept should be a value object?</p><div class="quiz-options"><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is C. Two pieces of evidence with the same URL and excerpt are interchangeable. The others have identities that persist over time.">A company</button><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is C. Two pieces of evidence with the same URL and excerpt are interchangeable. The others have identities that persist over time.">A reviewer's account</button><button class="quiz-option" data-correct="true" data-explanation-correct="Correct. Two pieces of evidence with the same URL and excerpt are interchangeable. The others have identities that persist over time.">A piece of evidence: a URL and an excerpt</button><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is C. Two pieces of evidence with the same URL and excerpt are interchangeable. The others have identities that persist over time.">A batch run with its own history</button></div></div>
     <div class="quiz-card"><p class="quiz-question"><strong>Q2:</strong> Two <code>Company</code> objects have the same name but different IDs. Are they equal?</p><div class="quiz-options"><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is D. Entities are equal by identity, so two different companies with one name stay distinct.">Yes, because names match</button><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is D. Entities are equal by identity, so two different companies with one name stay distinct.">Only if they have the same directory hint</button><button class="quiz-option" data-correct="false" data-explanation-wrong="Not quite: the answer is D. Entities are equal by identity, so two different companies with one name stay distinct.">Python cannot compare them</button><button class="quiz-option" data-correct="true" data-explanation-correct="Correct. Entities are equal by identity, so two different companies with one name stay distinct.">No, because identity is the company ID</button></div></div>
@@ -78,12 +78,12 @@ class Company:
     <details class="exercise-hints"><summary>Hint</summary><p>Check <code>len(self.excerpt)</code> and <code>self.excerpt.strip()</code>. All sample first sentences are well under 200 characters.</p></details>
     <h4>Exercise 3 · Transfer: identity or value? (⏱️ ~10 min)</h4>
     <p>List five concepts from a system you know. For each, answer: "is it the same one over time, or just its values?". Find one that is modelled the wrong way round.</p>
-    <h3>📖 Curated Resources</h3>
+    <h3>Curated Resources</h3>
     <ol><li><strong>Domain reading:</strong> Eric Evans, <em>Domain-Driven Design</em>, Chapter 5, "A Model Expressed in Software", with Chapters 4 and 6 for context.<br>🔗 <a href="https://www.domainlanguage.com/ddd/" target="_blank" rel="noopener">DDD resources from Domain Language</a><br>Why: the source of entities, value objects, and services.</li><li><strong><a href="https://docs.python.org/3/library/dataclasses.html" target="_blank" rel="noopener">Python documentation: dataclasses</a></strong><br>Why: <code>frozen=True</code>, <code>eq=False</code>, and <code>__post_init__</code>.</li><li><strong><a href="https://docs.python.org/3/reference/datamodel.html#object.__hash__" target="_blank" rel="noopener">Python documentation: object.__hash__</a></strong><br>Why: why an object that defines <code>__eq__</code> should also define <code>__hash__</code>.</li><li><strong>Free source:</strong> Evans's free <a href="https://www.domainlanguage.com/ddd/reference/" target="_blank" rel="noopener"><em>DDD Reference</em></a>.<br>Why: short definitions of entities, value objects, and services.</li></ol>
-    <h3>🤔 Reflection Questions</h3>
+    <h3>Reflection Questions</h3>
     <ol><li><strong>Comprehension:</strong> Why are value objects usually immutable?</li><li><strong>Application:</strong> Is a category suggestion an entity or a value? What would change if reviewers could comment on one?</li><li><strong>Connection:</strong> How does <code>Confidence</code> move Day 8's crash-early check closer to the data?</li><li><strong>Critical Thinking:</strong> When would modelling everything as entities, values, and services be overengineering?</li></ol>
     <p>Stop and ask whenever a word feels harder than the idea.</p>
-    <h3>➡️ Next Steps</h3>
+    <h3>Next Steps</h3>
     <p><strong>Tomorrow:</strong> <a href="https://github.com/CeciliaW888/software-fundamentals/blob/main/week-02/day-14-context-boundaries.md" target="_blank" rel="noopener">Day 14: Protect context boundaries</a>. A partner's data arrives with its own model; you keep it out of yours.</p>
     <p><strong>Before moving on, make sure you can:</strong></p>
     <div class="checklist"><label><input type="checkbox"> Tell an entity from a value object with one question.</label><label><input type="checkbox"> Write a value object that rejects impossible values.</label><label><input type="checkbox"> Explain when a rule deserves its own domain service.</label></div>

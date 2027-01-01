@@ -4,20 +4,20 @@
     <div class="callout-accent"><span class="callout-icon">📍</span><div class="callout-content"><strong>Where we are in the story:</strong> Week 1 · You’ve just inherited the script. Before changing anything, you learn to read it.</div></div>
     <p>Before reading every line of a <span class="term" tabindex="0" data-definition="A named block of code that performs a job and can be used from other code. Source: official Python terminology, explained in the Python tutorial.">function</span>, find what goes in, what may come back, what else changes, and what can fail.</p>
 
-    <h3>🎯 Learning Objectives</h3>
+    <h3>Learning Objectives</h3>
     <ul class="objective-list">
       <li>Before reading every line of a function, find what goes in, what may come back, what else changes, and what can fail.</li>
       <li>Describe one function clearly.</li>
       <li>Test what other code is allowed to rely on.</li>
     </ul>
-    <p><span class="difficulty-badge">🟢 Beginner</span> <span class="time-estimate">⏱️ 12 minutes · Module 1 · Lesson 0002</span></p>
+    <p><span class="difficulty-badge">Beginner</span> <span class="time-estimate">12 minutes · Module 1 · Lesson 0002</span></p>
 
     <div class="callout-accent">
       <span class="callout-icon">💡</span>
       <div class="callout-content"><strong>Plain idea:</strong> other code should depend on a function’s promised result, not on the temporary steps inside it.</div>
     </div>
 
-    <h3>📚 Core Concepts</h3>
+    <h3>Core Concepts</h3>
 
     <h4>Observe: start with a real question</h4>
     <p>Our service receives a company name, finds the official website, reads its About page, summarises the business activity, and suggests a business category from a short, plain <span class="term" tabindex="0" data-definition="The short, plain list of about ten business categories the Company Enricher can suggest, such as Retail, Manufacturing, or Software &amp; IT. Source: course domain term, defined in the practice project.">category list</span>.</p>
@@ -75,7 +75,7 @@
         </table>
     <p>Do not promise temporary details: a particular search engine, a particular HTML-reading library, private helper names and call order, retry count unless another part of the system must rely on it, or a database or AI vendor that can be replaced.</p>
 
-    <h3>🔑 Key Terminology</h3>
+    <h3>Key Terminology</h3>
     <dl class="term-grid">
       <div class="term-card"><dt>Function</dt><dd>A named block of code that performs a job.<br><em>Official Python vocabulary</em></dd></div>
       <div class="term-card"><dt>Docstring</dt><dd>Text inside a function that explains how to use it.<br><em>Official Python vocabulary</em></dd></div>
@@ -90,7 +90,7 @@
       <p><strong class="term" tabindex="0" data-definition="Any Python object that can be used with function-call syntax, including functions, classes, and some other objects. Source: official Python glossary.">Callable</strong> is official Python vocabulary for anything that can be used with function-call syntax. This lesson uses the narrower word <strong>function</strong>.</p>
     </details>
 
-    <h3>💻 Code Examples</h3>
+    <h3>Code Examples</h3>
     <div class="code-block" data-lang="python">
       <div class="code-header"><span class="filename">Understand the function without opening its body</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
       <pre><code>def suggest_company_category(
@@ -135,7 +135,7 @@
       <p class="code-explanation">The test checks two visible results: the function returns <code>None</code>, and the store remains unchanged.</p>
     </div>
 
-    <h3>✏️ Hands-On Exercises</h3>
+    <h3>Hands-On Exercises</h3>
 
     <h4>Check: quick check</h4>
     <div class="quiz-card">
@@ -187,7 +187,7 @@
     </div>
 
     <div class="exercise-card">
-      <div class="exercise-header"><h4>Transfer: try it elsewhere</h4><span class="time-estimate">⏱️ ~8 min</span></div>
+      <div class="exercise-header"><h4>Transfer: try it elsewhere</h4><span class="time-estimate">~8 min</span></div>
       <p>Choose one function you did not write. Before opening its body, write four lines: input, possible result, other change, and failure. Then read the body to check whether your list is complete.</p>
     </div>
 
@@ -199,7 +199,7 @@
       <div class="callout-content"><strong>Key Insight:</strong> Before reading how a function works, list what goes in, what can come back, what else changes, and what can fail.</div>
     </div>
 
-    <h3>📖 Curated Resources</h3>
+    <h3>Curated Resources</h3>
     <div class="resource-cards">
       <a class="resource-card" href="https://web.stanford.edu/~ouster/cgi-bin/book.php" target="_blank" rel="noopener">
         <span class="resource-type">📘 Main design reading</span>
@@ -218,7 +218,7 @@
       </a>
     </div>
 
-    <h3>🤔 Reflection Questions</h3>
+    <h3>Reflection Questions</h3>
     <ol>
       <li><strong>Comprehension:</strong> Why does the test above still pass if the service switches to a different search engine?</li>
       <li><strong>Application:</strong> Which of the four questions does a missing <code>Raises</code> line in a docstring leave unanswered?</li>
@@ -226,7 +226,7 @@
     </ol>
     <p>Stop and ask whenever a word feels harder than the idea.</p>
 
-    <h3>➡️ Next Steps</h3>
+    <h3>Next Steps</h3>
     <p><strong>Next:</strong> Day 3, Follow the data and outside changes (outline).</p>
     <div class="checklist">
       <label><input type="checkbox"> I can list a function’s input, possible result, other change, and failure.</label>
