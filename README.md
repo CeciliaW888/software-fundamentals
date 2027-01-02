@@ -1,14 +1,18 @@
-# Software Fundamentals
+<p align="center">
+  <a href="https://ceciliaw888.github.io/software-fundamentals/"><img src="assets/readme/header.webp" width="100%" alt="Software Fundamentals: the course home page"></a>
+</p>
 
 > **From AI-written script to software you trust.**
+
+### **[Open the course →](https://ceciliaw888.github.io/software-fundamentals/)**
+
+```text
+https://ceciliaw888.github.io/software-fundamentals/
+```
 
 An AI assistant wrote a working script that finds a company's website and suggests its business category.
 Over six modules you **inherit it**, **tame its complexity**, **change it safely**, **model the business**, **design data that evolves**, and **operate it**, until it is software you would trust in production.
 
-[![PWA Ready](https://img.shields.io/badge/PWA-Ready-c4825a)](https://ceciliaw888.github.io/software-fundamentals/)
-[![Days](https://img.shields.io/badge/Course-24_Days-blue.svg)](#course-outline)
-
-**▶ Read the course online: [ceciliaw888.github.io/software-fundamentals](https://ceciliaw888.github.io/software-fundamentals/)**
 Or read the daily guides as Markdown, starting with [Day 1](week-01/day-01-names-that-explain-the-job.md).
 
 ## About This Course
@@ -45,7 +49,7 @@ Each week holds whole modules.
 Weeks 1 and 2 are the required core (modules 1-3) plus domain modeling; weeks 3 and 4 are data design and operations.
 Each lesson follows the same loop: observe, say it plainly, name it, change, check, transfer.
 
-### 🧭 Week 1: Read code and control complexity
+### Week 1: Read code and control complexity
 
 | Day | Lesson | Module | Durable decision | Main sources | Status |
 |---|---|---|---|---|---|
@@ -57,7 +61,7 @@ Each lesson follows the same loop: observe, say it plainly, name it, change, che
 | 6 | [Split by information, not length](week-01/day-06-split-by-information.md) | 2 Complexity | Keep related knowledge together and independent knowledge apart | *APOSD* Ch. 9; *TPP* "DRY", "Orthogonality" | ✅ Written |
 | 7 | [Design it twice](week-01/day-07-design-it-twice.md) | 2 Complexity | Compare alternatives before committing to structure | *APOSD* Ch. 11; *TPP* "Tracer Bullets", "Prototypes and Post-it Notes" | ✅ Written |
 
-### 🛡️ Week 2: Change safely and model the domain
+### Week 2: Change safely and model the domain
 
 | Day | Lesson | Module | Durable decision | Main sources | Status |
 |---|---|---|---|---|---|
@@ -70,7 +74,7 @@ Each lesson follows the same loop: observe, say it plainly, name it, change, che
 | 14 | [Protect context boundaries](week-02/day-14-context-boundaries.md) | 4 Domain | Stop external models leaking into the core | *DDD* Ch. 14 | ✅ Written |
 | 15 | [Distil the core](week-02/day-15-distil-the-core.md) | 4 Domain | Spend design effort where differentiation lives | *DDD* Ch. 15 | ✅ Written |
 
-### 🗄️ Week 3: Design data that can evolve
+### Week 3: Design data that can evolve
 
 | Day | Lesson | Module | Durable decision | Main sources | Status |
 |---|---|---|---|---|---|
@@ -80,7 +84,7 @@ Each lesson follows the same loop: observe, say it plainly, name it, change, che
 | 19 | [Evolve schemas without coordinated deployment](week-03/day-19-evolve-schemas.md) | 5 Data | Preserve compatibility across versions | SQLite, PostgreSQL and Python docs; *TPP* Tip 18 and Topic 27 for small, reversible steps; *DDD* Ch. 6 on why schema changes are costly | ✅ Written |
 | 20 | [Protect invariants under concurrency](week-03/day-20-invariants-under-concurrency.md) | 5 Data | Choose an isolation guarantee from the failure you must prevent | *TPP* Topic 34; *DDD* Ch. 6 (aggregates); isolation levels: database docs | ✅ Written |
 
-### 🚀 Week 4: Operate what you build
+### Week 4: Operate what you build
 
 | Day | Lesson | Module | Durable decision | Main sources | Status |
 |---|---|---|---|---|---|
@@ -91,7 +95,7 @@ Each lesson follows the same loop: observe, say it plainly, name it, change, che
 
 The full curriculum, with each lesson's practice change, exit evidence per module, and the proposed toolkit strand, is in [COURSE_DESIGN.md](COURSE_DESIGN.md).
 
-## 🚀 Get Started
+## Get Started
 
 ### Learn Online
 
@@ -128,7 +132,7 @@ python3 -m http.server 8000 --directory website
 2. Click the "Install" icon in the address bar, or the install button on the page.
 3. Once installed, open it from your desktop or home screen; it works offline.
 
-## 📦 Repo Structure
+## Repo Structure
 
 ```
 software-fundamentals/
@@ -153,7 +157,7 @@ software-fundamentals/
     └── lessons/  reference/         # redirects from the old lesson URLs
 ```
 
-## 🛠️ Working on the course
+## Working on the course
 
 Edit the Markdown guide in `week-NN/`, then rebuild the website data and run the checks:
 
